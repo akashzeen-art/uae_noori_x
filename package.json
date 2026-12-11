@@ -1,0 +1,27 @@
+{
+  "name": "main",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "lint": "oxlint",
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "subtitles": "node scripts/generate-subtitles.mjs",
+    "subtitles:ar": "node scripts/generate-arabic-subtitles.mjs",
+    "subtitles:all": "node scripts/generate-subtitles.mjs; npm run build"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.1.0",
+    "oxlint": "^1.79.0",
+    "vite": "^8.2.2"
+  }
+}
