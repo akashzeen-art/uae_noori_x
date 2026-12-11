@@ -62,7 +62,7 @@ export default function Hero({ onExplore }) {
   }, [CHALCHITRA, playVideo]);
 
   return (
-    <section className="ztv-hero" id="hero" aria-label="AhenTV hero">
+    <section className="ztv-hero" id="hero" aria-label="NoorieX hero">
       <div className="ztv-hero-bg" aria-hidden="true">
         {bgSet.map((src, i) => (
           <div key={src} className={`ztv-hero-bg-slide${i === slide % bgSet.length ? ' is-on' : ''}`}>
@@ -130,7 +130,7 @@ export default function Hero({ onExplore }) {
       <div className="ztv-hero-copy">
         <div className="ztv-hero-panel">
           <div className="ztv-hero-brand">
-            <img src="/img/logo/ahentvlogo.png" alt="AhenTV" className="ztv-hero-logo" />
+            <img src="/img/logo/nooriexlogo.png" alt="NoorieX" className="ztv-hero-logo" />
             <span className="ztv-hero-live"><span className="ztv-hero-live-dot" />{t('hero.live')}</span>
           </div>
           <div className="ztv-hero-slide-copy">

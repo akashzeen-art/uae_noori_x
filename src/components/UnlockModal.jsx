@@ -38,7 +38,7 @@ export default function UnlockModal() {
               inputMode="numeric"
               autoComplete="tel-national"
               maxLength={12}
-              placeholder="9999999999"
+              placeholder={t('unlock.placeholder')}
               value={phoneInput}
               disabled={unlockLoading}
               onChange={(e) => handlePhoneChange(e.target.value)}

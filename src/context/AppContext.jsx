@@ -15,14 +15,11 @@ import {
   SELECTED_VIDEO_KEY,
   sanitizeIndianMobile,
   isValidIndianMobile,
-  getContact,
   saveContact,
-  phoneFromCookie,
-  readCachedMsisdn,
   clearPhoneCookie,
   toggleIdInSet,
   readIdSet,
-  DEFAULT_LOGIN_PHONE,
+  ALLOWED_LOGIN_PHONE,
 } from '../utils/phone.js';
 import { titleDetailMeta, getVideoById, loadCachedDuration, saveCachedDuration, formatDurationMins } from '../utils/video.js';
 
@@ -39,7 +36,7 @@ export function AppProvider({ children }) {
   const [titleDetailVideo, setTitleDetailVideo] = useState(null);
   const [unlockOpen, setUnlockOpen] = useState(false);
   const [unlockLoading, setUnlockLoading] = useState(false);
-  const [phoneInput, setPhoneInput] = useState(DEFAULT_LOGIN_PHONE);
+  const [phoneInput, setPhoneInput] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [playerVideo, setPlayerVideo] = useState(null);
   const [toast, setToast] = useState('');
@@ -112,8 +109,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const openUnlock = useCallback(() => {
-    const saved = sanitizeIndianMobile(readCachedMsisdn() || (getContact()?.phone) || phoneFromCookie());
-    setPhoneInput(isValidIndianMobile(saved) ? saved : DEFAULT_LOGIN_PHONE);
+    setPhoneInput('');
     setPhoneError('');
     setUnlockOpen(true);
   }, []);
@@ -136,9 +132,13 @@ export function AppProvider({ children }) {
   }, []);
 
   const unlockStepNext = useCallback(async () => {
-    const phone = sanitizeIndianMobile(phoneInput) || DEFAULT_LOGIN_PHONE;
+    const phone = sanitizeIndianMobile(phoneInput);
     if (!isValidIndianMobile(phone)) {
       setPhoneError('unlock.invalid');
+      return;
+    }
+    if (phone !== ALLOWED_LOGIN_PHONE) {
+      setPhoneError('unlock.unauthorized');
       return;
     }
     setPhoneError('');
@@ -163,7 +163,7 @@ export function AppProvider({ children }) {
     clearPhoneCookie();
     setPlayerVideo(null);
     setSelectedVideo(null);
-    setPhoneInput(DEFAULT_LOGIN_PHONE);
+    setPhoneInput('');
     refreshSubscriber();
   }, [refreshSubscriber]);
 

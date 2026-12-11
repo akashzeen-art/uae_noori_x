@@ -124,6 +124,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Noorie X listening on http://${HOST}:${PORT}`);
+  console.log(`NoorieX listening on http://${HOST}:${PORT}`);
   console.log(`Serving ${distDir}`);
 });

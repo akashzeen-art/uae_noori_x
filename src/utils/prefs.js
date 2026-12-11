@@ -1,4 +1,4 @@
-const SUBS_PREF_KEY = 'ahentv_subs_on';
+const SUBS_PREF_KEY = 'nooriex_subs_on';
 
 export function readSubsPref() {
   try { return localStorage.getItem(SUBS_PREF_KEY) !== '0'; } catch { return true; }

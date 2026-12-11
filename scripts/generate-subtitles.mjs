@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generates Twi (Akan) subtitles for every AhenTV video.
+ * Generates Twi (Akan) subtitles for every NoorieX video.
  *
  *   npm run subtitles        (reads OPENAI_API_KEY and OPENAI_TRANSLATE_MODEL from .env)
  *
@@ -244,7 +244,7 @@ async function processVideo(video, index, total) {
   let segments = readJson(enCache);
 
   if (!segments) {
-    const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ahentv-sub-'));
+    const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nooriex-sub-'));
     try {
       log(`${tag}: extracting audio`);
       const parts = await extractAudio(video, workDir);

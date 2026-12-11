@@ -3,12 +3,12 @@ export const SELECTED_VIDEO_KEY = 'cc_selected_video';
 export const MYLIST_KEY = 'cc_mylist';
 export const LIKES_KEY = 'cc_likes';
 export const LOCAL_SUB_KEY = 'ott_local_sub';
-export const MSISDN_KEY = 'ahentv_msisdn';
+export const MSISDN_KEY = 'nooriex_msisdn';
 
 /** UAE country calling code. */
 export const COUNTRY_CODE = '971';
-/** Default unlock / login number shown when nothing is cached. */
-export const DEFAULT_LOGIN_PHONE = '9999999999';
+/** Only this MSISDN is accepted for local login (user must type it). */
+export const ALLOWED_LOGIN_PHONE = '9999999999';
 
 export function sanitizeIndianMobile(value) {
   let digits = String(value || '').replace(/\D/g, '');

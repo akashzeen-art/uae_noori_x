@@ -18,7 +18,7 @@ export default function DeviceShowcase() {
               <div className="device-tv-overlay">
                 <div className="device-tv-sidebar">
                   <div className="brand">
-                    <img src="/img/logo/ahentvlogo.png" alt="AhenTV" style={{ height: 18, width: 'auto' }} />
+                    <img src="/img/logo/nooriexlogo.png" alt="NoorieX" style={{ height: 18, width: 'auto' }} />
                   </div>
                   <div className="device-tv-nav active"><i />{t('device.navHome')}</div>
                   <div className="device-tv-nav"><i />{t('device.navExplore')}</div>

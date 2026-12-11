@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Run on server after FileZilla upload:
-#   cd /var/www/vaszeen/Ghana_AhenTV
+#   cd /var/www/vaszeen/Uae_Noorie_X
 #   bash scripts/start-on-server.sh
 
-APP_DIR="${APP_DIR:-/var/www/vaszeen/Ghana_AhenTV}"
+APP_DIR="${APP_DIR:-/var/www/vaszeen/Uae_Noorie_X}"
 PORT=5506
-PM2_NAME="ghana-ahentv"
+PM2_NAME="uae-nooriex"
 
 cd "$APP_DIR"
 
@@ -22,6 +22,6 @@ else
 fi
 
 pm2 save
-echo "AhenTV running on port $PORT (PM2: $PM2_NAME)"
+echo "NoorieX running on port $PORT (PM2: $PM2_NAME)"
 curl -fsS "http://127.0.0.1:${PORT}/" | head -c 120
 echo ""

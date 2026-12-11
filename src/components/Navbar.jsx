@@ -27,7 +27,7 @@ export default function Navbar() {
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
       <div className="navbar-inner">
         <button type="button" className="navbar-brand" onClick={() => (pathname === '/' ? goToSection('top') : go('/'))}>
-          <img src="/img/logo/ahentvlogo.png" alt="AhenTV" />
+          <img src="/img/logo/nooriexlogo.png" alt="NoorieX" />
         </button>
         <div className="navbar-links">
           {NAV_LINKS.map(([id, key]) => (
